@@ -66,6 +66,6 @@ Use a dedicated database for the [nine-minute Stage 2 demo](STAGE2_DEMO.md). The
 
 ## AI Usage
 
-I used ChatGPT and Codex to help connect the browser forms to the FastAPI routes that read and write player data in PostgreSQL. They also helped me set up the Azure deployment and write test cases in `verify_stage3.py`. Codex helped prepare the screen walkthrough for my recorded narration.
+I used ChatGPT and Codex to help connect the browser forms to the FastAPI routes that read and write player data in PostgreSQL. They also helped me set up the Azure deployment and write test cases in `verify_stage3.py`.
 
 I checked the results using the two-scout example in my demo. Both scouts opened the same player at a rating of 8.2. The first scout saved a rating of 6. When the second scout tried to save 9 from the older form, the app rejected the edit. Reloading the player showed that the rating was still 6. I then ran the same Chelsea forward report with a minimum rating of 8. The saved report showed two players, and the updated report showed only Cole Palmer. These checks verified that the first edit was preserved and that the report reflected the saved rating.
