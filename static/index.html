@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Soccer Scouting Hub — Stage 3</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Soccer Scouting &amp; Match Performance Hub</h1>
+        <p>CS348 Stage 3 — Requirement 1 (insert / update / delete) and Requirement 2 (filtered report)</p>
+        <nav>
+            <button id="btn-req1" class="active" onclick="showPanel('req1')">Requirement 1: Manage Players</button>
+            <button id="btn-req2" onclick="showPanel('req2')">Requirement 2: Scout Report</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===================== REQUIREMENT 1 ===================== -->
+        <section id="req1" class="panel visible">
+            <div class="note">
+                This screen shows insert, update, and delete on the <strong>players</strong> table.
+                The Team and Position lists are loaded from the database.
+            </div>
+
+            <div class="card">
+                <h2 id="form-title">Insert a new player</h2>
+                <input type="hidden" id="player_id" value="">
+
+                <div class="row">
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input id="name" type="text" placeholder="Player name">
+                    </div>
+                    <div class="field">
+                        <label for="nationality">Nationality</label>
+                        <input id="nationality" type="text" placeholder="Country">
+                    </div>
+                    <div class="field">
+                        <label for="age">Age</label>
+                        <input id="age" type="number" min="15" max="45" value="21">
+                    </div>
+                    <div class="field">
+                        <label for="scout_rating">Scout rating (like GPA, 0–10)</label>
+                        <input id="scout_rating" type="number" min="0" max="10" step="0.1" value="7.5">
+                    </div>
+                    <div class="field">
+                        <label for="team_id">Team (drop-down built from DB)</label>
+                        <select id="team_id"></select>
+                    </div>
+                    <div class="field">
+                        <label for="position_id">Position (drop-down built from DB)</label>
+                        <select id="position_id"></select>
+                    </div>
+                </div>
+
+                <button class="action" onclick="savePlayer()">Save player</button>
+                <button class="action secondary" onclick="clearForm()">Clear form</button>
+                <div id="req1-message" class="message" role="status"></div>
+            </div>
+
+            <div class="card">
+                <h2>All players (from the database)</h2>
+                <button class="action secondary" onclick="loadPlayers()">Reload players</button>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Team</th>
+                            <th>Position</th>
+                            <th>Age</th>
+                            <th>Rating</th>
+                            <th>Nationality</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="player-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== REQUIREMENT 2 ===================== -->
+        <section id="req2" class="panel">
+            <div class="note">
+                Filter players by an <strong>age range</strong> and a <strong>scout rating range</strong>
+                (same idea as age range + GPA range in the assignment). Then save a “before” snapshot,
+                change a player on Requirement 1, and run the report again to show “after”.
+            </div>
+
+            <div class="card">
+                <h2>Report filters</h2>
+                <div class="row">
+                    <div class="field">
+                        <label for="min_age">Min age</label>
+                        <input id="min_age" type="number" value="18">
+                    </div>
+                    <div class="field">
+                        <label for="max_age">Max age</label>
+                        <input id="max_age" type="number" value="23">
+                    </div>
+                    <div class="field">
+                        <label for="min_rating">Min rating</label>
+                        <input id="min_rating" type="number" step="0.1" value="8.0">
+                    </div>
+                    <div class="field">
+                        <label for="max_rating">Max rating</label>
+                        <input id="max_rating" type="number" step="0.1" value="10">
+                    </div>
+                    <div class="field">
+                        <label for="report_team_id">Team (optional, from DB)</label>
+                        <select id="report_team_id"></select>
+                    </div>
+                </div>
+                <div class="field checkboxes">
+                    <p class="position-help">Positions (from the database). Leave all unchecked to include every position.</p>
+                    <div id="report_positions"></div>
+                </div>
+                <button class="action" onclick="runReport()">Run report</button>
+                <button id="save-before" class="action secondary" onclick="saveBeforeSnapshot()" disabled>Save this result as BEFORE</button>
+                <div id="req2-message" class="message" role="status"></div>
+            </div>
+
+            <div class="columns">
+                <div class="card">
+                    <h2>BEFORE report</h2>
+                    <small id="before-filters">Saved snapshot so you can compare after you change data</small>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Team</th>
+                                <th>Position</th>
+                                <th>Age</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody id="before-table">
+                            <tr><td colspan="5">No snapshot yet. Run a report, then click “Save this result as BEFORE”.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card">
+                    <h2>AFTER report (live from database)</h2>
+                    <small id="after-filters">Updates when you click Run report</small>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Team</th>
+                                <th>Position</th>
+                                <th>Age</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody id="after-table">
+                            <tr><td colspan="5">Click Run report.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
