@@ -3,6 +3,16 @@
 
 A web app for tracking soccer players, inserting / updating / deleting player rows, and generating a scouting report with age and rating filters.
 
+## Live app and TA test steps
+
+[Open the deployed Soccer Scouting Hub on Azure](https://soccer-scouting-348-rao.northcentralus.cloudapp.azure.com/)
+
+1. Open **Manage Players**. Add a player named **TA Report Test**, age **20**, with a rating of **8.2**. Choose **Chelsea** and **Forward**, then click **Save player**.
+2. Open **Scout Report**. Set ages to **18–23**, ratings to **8–10**, team to **Chelsea**, and check **Forward**. Click **Run report**, then **Save this result as BEFORE**.
+3. Return to **Manage Players**, click **Edit** for **TA Report Test**, change the rating to **6**, and click **Save player**.
+4. Return to **Scout Report** and click **Run report** with the same filters. **TA Report Test** should appear in **BEFORE** and drop out of **AFTER**. Cole Palmer should still appear.
+5. In **Manage Players**, delete the **TA Report Test** row you created.
+
 ## Tech stack
 
 - Frontend: HTML, CSS, JavaScript (`static/`)
@@ -32,7 +42,7 @@ uvicorn main:app
 
 Open [the app](http://127.0.0.1:8000). Setup loads the schema and seed data together on first run. Running setup again preserves an initialized database.
 
-Use a dedicated database for the [nine-minute Stage 2 demo](STAGE2_DEMO.md). The optional `python setup_database.py --reset` command replaces the six project tables in the selected database with demo data.
+Use a dedicated database for local reset testing. The optional `python setup_database.py --reset` command replaces the six project tables in the selected database with demo data.
 
 ## Stage 2 files
 
@@ -45,7 +55,6 @@ Use a dedicated database for the [nine-minute Stage 2 demo](STAGE2_DEMO.md). The
 | `main.py` | Insert / update / delete / report API |
 | `static/index.html` | Requirement 1 and Requirement 2 screens |
 | `static/app.js` | Builds drop-downs from the database; calls the API |
-| `STAGE2_DEMO.md` | Minute-by-minute demo script |
 
 ## Rubric mapping
 
@@ -57,8 +66,6 @@ Use a dedicated database for the [nine-minute Stage 2 demo](STAGE2_DEMO.md). The
 
 ## Stage 3
 
-- [Stage 3 demo script](STAGE3_DEMO.md) covers parameter binding, indexes, transactions, concurrency, and AI use.
-- [Azure deployment](STAGE3_DEPLOYMENT.md) hosts the app and PostgreSQL together on a student-credit VM.
 - python migrate_stage3.py upgrades an existing database without resetting data. Setup also applies the migration.
 - python verify_stage3.py runs isolated integration checks with a temporary PostgreSQL database.
 - python explain_stage3.py shows actual report plans against larger temporary data. Run it on a local demo database.
